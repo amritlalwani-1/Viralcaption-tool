@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorTools Hub — Free Instagram Captions, YouTube Titles & Hashtags Generator</title>
+<meta name="description" content="Best free content creator tools for India. Generate Instagram captions, YouTube titles, viral hashtags, and stylish bios instantly. No login required.">
+<meta name="keywords" content="Instagram captions India, YouTube title generator free, best hashtags generator, bio generator, content creator tools India, reels captions, viral titles">
+<meta name="author" content="CreatorTools Hub">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root {
+    --bg: #020617;
+    --surface: rgba(15,23,42,0.55);
+    --primary: #6366f1;
+    --accent: #a855f7;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: radial-gradient(ellipse at top, #0f172a 0%, #020617 50%, #000000 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { width: 92%; max-width: 1100px; margin: 0 auto; }
+  .narrow { max-width: 640px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,5,10,0.7);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo {
+    font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none;
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .main-nav { display: none; gap: 22px; align-items: center; }
+  .main-nav a { color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color .2s; }
+  .main-nav a:hover { color: #c7d2fe; }
+  .menu-toggle { display: inline-flex; background: none; border: none; color: #e2e8f0; font-size: 1.4rem; cursor: pointer; }
+  @media (min-width: 768px) { .main-nav { display: flex; } .menu-toggle { display: none; } }
+  .main-nav.open {
+    display: flex; flex-direction: column; position: absolute; top: 60px; right: 4%;
+    background: rgba(10,10,18,0.95); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); z-index: 101;
+  }
+  .main-nav.open a { padding: 8px 12px; width: 100%; border-radius: 8px; }
+  .main-nav.open a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 80px 0 40px; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { font-size: clamp(1rem, 2.5vw, 1.2rem); color: #94a3b8; max-width: 640px; margin: 0 auto 28px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; border: none;
+    padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer;
+    transition: transform .2s, box-shadow .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(168,85,247,0.35); }
+  .btn-secondary {
+    background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0;
+    padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1;
+    padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: all .2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+  /* Glass cards */
+  .glass {
+    background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  /* Inputs */
+  .input-dark {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #f8fafc;
+    padding: 12px 16px; border-radius: 12px; width: 100%; outline: none; transition: border-color .2s, box-shadow .2s; font-size: 1rem;
+  }
+  .input-dark:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+  select.input-dark {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px;
+  }
+
+  /* Ad placeholders */
+  .ad-unit {
+    background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.12);
+    border-radius: 12px; text-align: center; color: #475569; font-size: 0.8rem;
+    margin: 20px auto; display: flex; align-items: center; justify-content: center;
+  }
+  .ad-banner-top, .ad-banner-mid, .ad-banner-bottom { max-width: 728px; height: 90px; }
+  @media (max-width: 640px) { .ad-banner-top, .ad-banner-mid, .ad-banner-bottom { max-width: 100%; height: 100px; } }
+
+  /* Sections */
+  .section-title { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin-bottom: 18px; color: #f1f5f9; }
+  .trending { padding: 30px 0; }
+  .tools { padding: 30px 0; }
+  .activity { padding: 40px 0; }
+  .about, .contact, .privacy { padding: 50px 0; }
+  .about p, .privacy p { color: #94a3b8; line-height: 1.7; margin-bottom: 12px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; }
+  .tab-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1;
+    padding: 10px 18px; border-radius: 12px; cursor: pointer; white-space: nowrap; font-weight: 600; transition: all .2s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+  }
+
+  /* Tool panels */
+  .tool-panel { display: none; }
+  .tool-panel.active { display: block; animation: fadeIn 0.4s ease; }
+  .tool-input { padding: 24px; margin-bottom: 20px; }
+  .tool-input label { display: block; margin-bottom: 10px; font-weight: 600; color: #e2e8f0; }
+  .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .input-row .input-dark { flex: 1 1 240px; }
+  .input-row .btn-primary { flex: 0 0 auto; }
+  .tool-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Loading */
+  .loading-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px 0; color: #94a3b8; }
+  .spinner { width: 44px; height: 44px; border: 4px solid rgba(255,255,255,0.08); border-top-color: #a855f7; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Output */
+  .output-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 640px) { .output-grid { grid-template-columns: 1fr 1fr; } }
+  .result-card {
+    background: rgba(15,23,42,0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .result-card:hover { transform: translateY(-3px); border-color: rgba(168,85,247,0.35); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .result-text { font-size: 1.05rem; line-height: 1.5; color: #f1f5f9; margin-bottom: 12px; word-break: break-word; }
+  .result-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0;
+    width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all .2s;
+  }
+  .icon-btn:hover { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.4); transform: scale(1.05); }
+
+  /* Trending chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1;
+    padding: 8px 16px; border-radius: 999px; font-size: 0.95rem; cursor: pointer; transition: all .2s;
+  }
+  .chip:hover { background: rgba(99,102,241,0.15); border-color: #818cf8; color: #fff; box-shadow: 0 2px 10px rgba(99,102,241,0.15); }
+  .chip-small { padding: 6px 12px; font-size: 0.85rem; }
+
+  /* Activity / Favorites */
+  .activity-card { padding: 24px; }
+  .favorites-list { display: flex; flex-direction: column; gap: 12px; }
+  .favorite-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; }
+  .tool-badge { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; background: linear-gradient(135deg, #6366f1, #a855f7); color: #fff; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .favorite-text { margin-bottom: 10px; color: #e2e8f0; font-size: 0.95rem; word-break: break-word; }
+  .empty-state { color: #64748b; font-size: 0.9rem; }
+
+  /* Contact */
+  .contact-form { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .contact-form label { font-weight: 600; font-size: 0.9rem; color: #cbd5e1; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0; margin-top: 40px; }
+  .footer-inner { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+  .footer-brand { font-weight: 800; font-size: 1.1rem; color: #f8fafc; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+  .footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+  .footer-links a:hover { color: #c7d2fe; }
+  .footer-copy { color: #64748b; font-size: 0.85rem; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #1e293b; color: #f8fafc; padding: 12px 24px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0; transition: all .4s ease; z-index: 200; pointer-events: none; font-weight: 600;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo">CreatorTools Hub</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#hero">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#activity">History</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero reveal">
+    <div class="container">
+      <h1>Boost Your Content Game — Instantly</h1>
+      <p>Free viral tools for Indian creators. Generate captions, YouTube titles, hashtags & stylish bios in seconds. No login needed.</p>
+      <div class="hero-btns">
+        <a href="#tools" class="btn-primary">Start Creating</a>
+        <a href="#trending" class="btn-secondary">Explore Trends</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad-unit ad-banner-top">Ad Space — 728x90</div></div>
+
+  <section id="trending" class="trending reveal">
+    <div class="container">
+      <h2 class="section-title">🔥 Trending Now in India</h2>
+      <div class="chips" id="trendingChips"></div>
+    </div>
+  </section>
+
+  <section id="tools" class="tools reveal">
+    <div class="container">
+      <h2 class="section-title">Creator Tools</h2>
+      <div class="tabs" id="toolTabs">
+        <button class="tab-btn active" id="tab-captions" data-tool="captions">Instagram Captions</button>
+        <button class="tab-btn" id="tab-titles" data-tool="titles">YouTube Titles</button>
+        <button class="tab-btn" id="tab-hashtags" data-tool="hashtags">Hashtags</button>
+        <button class="tab-btn" id="tab-bios" data-tool="bios">Bios</button>
+      </div>
+
+      <!-- Captions -->
+      <div class="tool-panel active" id="panel-captions">
+        <div class="tool-input glass">
+          <label>Enter a topic or keyword</label>
+          <div class="input-row">
+            <input type="text" id="input-captions" class="input-dark" placeholder="e.g., Travel, Attitude, Reels">
+            <button class="btn-primary" onclick="generateCaptions()">Generate</button>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-ghost" onclick="regenerate('captions')">🔄 Regenerate</button>
+            <button class="btn-ghost" onclick="copyAll('captions')">📋 Copy All</button>
+          </div>
+        </div>
+        <div class="loading-wrap" id="spinner-captions" style="display:none">
+          <div class="spinner"></div>
+          <p>Cooking up captions...</p>
+        </div>
+        <div class="output-grid" id="output-captions"></div>
+      </div>
+
+      <!-- Titles -->
+      <div class="tool-panel" id="panel-titles">
+        <div class="tool-input glass">
+          <label>Enter video topic</label>
+          <div class="input-row">
+            <input type="text" id="input-titles" class="input-dark" placeholder="e.g., iPhone 15 Review, Fitness Routine">
+            <button class="btn-primary" onclick="generateTitles()">Generate</button>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-ghost" onclick="regenerate('titles')">🔄 Regenerate</button>
+            <button class="btn-ghost" onclick="copyAll('titles')">📋 Copy All</button>
+          </div>
+        </div>
+        <div class="loading-wrap" id="spinner-titles" style="display:none">
+          <div class="spinner"></div>
+          <p>Creating viral titles...</p>
+        </div>
+        <div class="output-grid" id="output-titles"></div>
+      </div>
+
+      <!-- Hashtags -->
+      <div class="tool-panel" id="panel-hashtags">
+        <div class="tool-input glass">
+          <label>Enter a niche or topic</label>
+          <div class="input-row">
+            <input type="text" id="input-hashtags" class="input-dark" placeholder="e.g., Fashion, Tech, Food">
+            <button class="btn-primary" onclick="generateHashtags()">Generate</button>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-ghost" onclick="regenerate('hashtags')">🔄 Regenerate</button>
+            <button class="btn-ghost" onclick="copyAll('hashtags')">📋 Copy All</button>
+          </div>
+        </div>
+        <div class="loading-wrap" id="spinner-hashtags" style="display:none">
+          <div class="spinner"></div>
+          <p>Fetching trending hashtags...</p>
+        </div>
+        <div class="output-grid" id="output-hashtags"></div>
+      </div>
+
+      <!-- Bios -->
+      <div class="tool-panel" id="panel-bios">
+        <div class="tool-input glass">
+          <label>Choose a vibe</label>
+          <div class="input-row">
+            <select id="input-bios" class="input-dark">
+              <option value="attitude">😎 Attitude</option>
+              <option value="love">💘 Love</option>
+              <option value="cool">❄️ Cool</option>
+              <option value="professional">💼 Professional</option>
+            </select>
+            <button class="btn-primary" onclick="generateBios()">Generate</button>
+          </div>
+          <div class="tool-actions">
+            <button class="btn-ghost" onclick="regenerate('bios')">🔄 Regenerate</button>
+            <button class="btn-ghost" onclick="copyAll('bios')">📋 Copy All</button>
+          </div>
+        </div>
+        <div class="loading-wrap" id="spinner-bios" style="display:none">
+          <div class="spinner"></div>
+          <p>Writing stylish bios...</p>
+        </div>
+        <div class="output-grid" id="output-bios"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad-unit ad-banner-mid">Ad Space — 728x90</div></div>
+
+  <section id="activity" class="activity reveal">
+    <div class="container grid-2">
+      <div class="glass activity-card">
+        <h3 class="section-title" style="font-size:1.2rem">🕐 Recent Searches</h3>
+        <div id="recentList" class="chips"></div>
+      </div>
+      <div class="glass activity-card">
+        <h3 class="section-title" style="font-size:1.2rem">❤️ Favorites</h3>
+        <div id="favoritesList" class="favorites-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about reveal">
+    <div class="container">
+      <h2 class="section-title">About CreatorTools Hub</h2>
+      <p>CreatorTools Hub is a free, fast, and modern suite built for Indian content creators and global influencers. Whether you need killer Instagram captions, clickbait YouTube titles, viral hashtags, or aesthetic bios — we got you.</p>
+      <p>No signup, no ads that kill your vibe (just a few placeholders), and it works fully offline. Built with love for the creator economy. 🇮🇳</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <div class="container narrow">
+      <h2 class="section-title">Contact Us</h2>
+      <form class="glass contact-form" id="contactForm">
+        <label for="cName">Name</label>
+        <input type="text" id="cName" class="input-dark" required>
+        <label for="cEmail">Email</label>
+        <input type="email" id="cEmail" class="input-dark" required>
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" class="input-dark" rows="4" required></textarea>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy reveal">
+    <div class="container narrow">
+      <h2 class="section-title">Privacy Policy</h2>
+      <p>We do not collect, store, or share any personal data. All generated content stays on your device. Recent searches and favorites are saved locally in your browser using localStorage and are never transmitted to any server.</p>
+    </div>
+  </section>
+
+  <div class="container"><div class="ad-unit ad-banner-bottom">Ad Space — 728x90</div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">CreatorTools Hub</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <div class="footer-copy">© 2026 CreatorTools Hub. Made for creators.</div>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ================= DATA POOLS =================
+  const captionTemplates = {
+    attitude: [
+      "🔥 They told me to stay down, I learned to rise. {topic} vibes only! 💯",
+      "👑 King/Queen energy with a side of {topic}. Don't like it? Watch me leave. ✨",
+      "💥 {topic} is my mood, silence is my reply. 😎",
+      "🖤 Born to stand out, not to fit in. {topic} mode on. #Attitude",
+      "⚡ Handle with care? Nah, {topic} handles itself. 💪",
+      "😈 Be the reason they smile... or the reason they stalk. {topic} life. 🔥",
+      "🤫 Talk less, {topic} more. Let success make the noise. 🏆",
+      "😎 {topic} ki vibe alag hai, samajh na aaye toh scroll karo. 👋",
+      "💯 Attitude nahi, {topic} ka asli roop dikha raha hoon. 👑"
+    ],
+    funny: [
+      "😂 When life gives you {topic}, make memes! 🤪",
+      "🍕 My {topic} is like my diet — strictly cheat day! 😆",
+      "🤣 Me trying to {topic} like a pro… *fails dramatically* 😅",
+      "🙈 {topic} level: overthinking at 3 AM. Who else? 👇",
+      "😜 Warning: {topic} may cause uncontrollable laughter. 🚨",
+      "🤪 I’m on a seafood diet. I see {topic}, I eat it. 🍔",
+      "🐒 My {topic} is just a monkey mind with a WiFi connection. 🍌",
+      "😂 {topic} dekh ke smile aa gayi? Mission accomplished. ✅",
+      "🌟 {topic} wala din + chai = perfect combo. ☕"
+    ],
+    emotional: [
+      "💔 Some stories don't need words, they need {topic}. 🥀",
+      "🌙 In the silence of {topic}, I found my peace. ✨",
+      "🥺 If {topic} had a voice, it would scream my name. 💫",
+      "💖 You left, but {topic} stayed. Forever. 🍂",
+      "✨ Behind every smile, there's a {topic} waiting to heal. 🌈",
+      "🍁 {topic} teaches you what people never could. 🥺",
+      "💌 Dear {topic}, thanks for being my escape. 🌙",
+      "💔 {topic} yaad aa raha hai... par selfie lena banta hai. 📸"
+    ],
+    trendy: [
+      "✨ POV: You're obsessed with {topic} 🎬🔥",
+      "🎧 {topic} on repeat, mood on max. 🚀",
+      "🌈 Just a {topic} kinda day. Drop a ❤️ if you feel it.",
+      "📸 Captured {topic} in 4K, but my vibes are HD. 💎",
+      "💃 {topic} loading… 99% complete. 🔄",
+      "🎬 Spoiler alert: {topic} wins. 🏆",
+      "🌟 Main character energy powered by {topic}. 🍿",
+      "🔥 {topic} = meri jaan. Baaki sab bass noise hai. 🤫",
+      "🤙 {topic} karo, chill raho, aur haters ko ignore karo. 😌",
+      "🎵 {topic} pe reel banane ka mood hai. Koi collab? 🤝"
+    ]
+  };
+
+  const youtubeTemplates = [
+    "How to Master {topic} in 2024 (Complete Guide)",
+    "{topic} Gone Wrong! *You Won't Believe What Happened*",
+    "I Tried {topic} for 30 Days... Here's What Happened",
+    "Top 10 {topic} Hacks That Actually Work!",
+    "The Truth About {topic} Nobody Talks About",
+    "{topic} Tutorial for Beginners | Step-by-Step",
+    "Why {topic} is Taking Over the Internet 🔥",
+    "5 {topic} Mistakes You're Making Right Now",
+    "Ultimate {topic} Challenge! *Insane Results*",
+    "{topic} Before vs After — Shocking Transformation!",
+    "{topic} in Real Life — Indian Edition 🇮🇳",
+    "Desi {topic} Hacks That Save Time & Money 💰",
+    "{topic} Challenge Accepted — Indian Creator Version 🔥"
+  ];
+
+  const hashtagBases = [
+    "#reelsindia","#trending","#viral","#instagood","#india","#explore",
+    "#photooftheday","#picoftheday","#love","#instadaily","#fashion","#style",
+    "#beautiful","#art","#happy","#cute","#follow","#followme","#travel","#life",
+    "#fun","#memes","#motivation","#contentcreator","#digitalcreator","#creatorlife"
+  ];
+
+  const hashtagSuffixes = ["india","reels","viral","video","love","daily","vibes","official","world","lovers","addict","fever","club","zone"];
+
+  const bioPools = {
+    attitude: [
+      "😎 Rule breaker, dream maker. Attitude is my middle name. 🔥",
+      "👑 Born to express, not to impress. Attitude on max. 💯",
+      "💀 Silent killer. Loud dreamer. Zero tolerance for drama. ⚡",
+      "🦁 Lion mentality. Hustle hard, stay humble. 👊",
+      "🔥 Too glam to give a damn. Attitude is everything. ✨",
+      "😈 Mess with me? I'll let {topic} do the talking. 💣",
+      "😎 Desi swag, global vision. {topic} is my weapon. 🔥"
+    ],
+    love: [
+      "💘 Lost in love, found in you. Forever & always. 🌹",
+      "🥰 Spread love like confetti. Heart full of you. 💖",
+      "🌙 Moonchild in love with the stars. You’re my galaxy. ✨",
+      "💗 Love is my favorite color. Painting life with you. 🎨",
+      "🫶 Collecting moments, not things. Love is the moment. 💌",
+      "🌈 Falling for {topic} harder every single day. 💘",
+      "💘 Dil se {topic} karta hoon. Pyaar wala bio. 🥰"
+    ],
+    cool: [
+      "🎧 Vibing through life one track at a time. Stay cool. ❄️",
+      "🌊 Salt in the air, sand in my hair. Just a cool soul. 🏖️",
+      "🍕 Pizza lover | Night owl | Chill vibes only. ✌️",
+      "☕ Coffee first, adulting later. Keepin’ it cool. 😌",
+      "🎮 Gaming by day, dreaming by night. Legend in the making. 🚀",
+      "🌴 Good times + Crazy friends = {topic} memories. 🍹",
+      "☕ Chai + {topic} = perfect din. Simple life, big dreams. 🌿"
+    ],
+    professional: [
+      "📈 Helping brands grow with content & creativity. Let's connect! 🤝",
+      "🎯 Content Strategist | Creator | Growth Hacker. DM for collabs. 💼",
+      "✍️ Writer. Thinker. Doer. Turning ideas into impact. 🚀",
+      "💡 Tech enthusiast | Digital creator | Problem solver. 📊",
+      "🌐 Building the future, one post at a time. Let's work together. 🔗",
+      "📌 Specialist in {topic}. Results-driven & detail-obsessed. 🏆",
+      "📊 {topic} expert | Helping creators grow. DM for collabs. 🤝"
+    ]
+  };
+
+  const trendingTopics = ["Reels","Attitude","Love","Festival","Travel","Fitness","Birthday","Poetry","Sad","Motivation","Memes","Food","Night Vibes","Gaming","Tech"];
+
+  let currentTool = 'captions';
+  let recentSearches = [];
+  let favorites = [];
+
+  // ================= UTILITIES =================
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function saveLS(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+  function loadLS(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function getInput(tool) {
+    const el = document.getElementById('input-' + tool);
+    return el ? el.value.trim() : '';
+  }
+  function setInput(tool, val) {
+    const el = document.getElementById('input-' + tool);
+    if (el) el.value = val;
+  }
+
+  function setLoading(tool, on) {
+    const el = document.getElementById('spinner-' + tool);
+    if (el) el.style.display = on ? 'flex' : 'none';
+  }
+
+  // ================= TOOL SWITCHING =================
+  function switchTool(tool) {
+    currentTool = tool;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tool).classList.add('active');
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + tool).classList.add('active');
+  }
+
+  function setupTabs() {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTool(btn.dataset.tool));
+    });
+  }
+
+  // ================= GENERATORS =================
+  function addRecent(topic) {
+    recentSearches = recentSearches.filter(t => t.toLowerCase() !== topic.toLowerCase());
+    recentSearches.unshift(topic);
+    if (recentSearches.length > 10) recentSearches.pop();
+    saveLS('ct_recent', recentSearches);
+    renderRecent();
+  }
+
+  function renderCards(tool, results) {
+    const container = document.getElementById('output-' + tool);
+    container.innerHTML = '';
+    results.forEach(text => {
+      const card = document.createElement('div'); card.className = 'result-card';
+      const p = document.createElement('p'); p.className = 'result-text'; p.textContent = text;
+      const actions = document.createElement('div'); actions.className = 'result-actions';
+
+      const copyBtn = document.createElement('button'); copyBtn.className = 'icon-btn'; copyBtn.title = 'Copy'; copyBtn.textContent = '📋';
+      copyBtn.onclick = () => copyText(text);
+
+      const saveBtn = document.createElement('button'); saveBtn.className = 'icon-btn'; saveBtn.title = 'Save to Favorites'; saveBtn.textContent = '❤️';
+      saveBtn.onclick = () => saveFavorite(tool, text);
+
+      const shareBtn = document.createElement('button'); shareBtn.className = 'icon-btn'; shareBtn.title = 'Share on WhatsApp'; shareBtn.textContent = '📱';
+      shareBtn.onclick = () => shareWhatsApp(text);
+
+      actions.appendChild(copyBtn); actions.appendChild(saveBtn); actions.appendChild(shareBtn);
+      card.appendChild(p); card.appendChild(actions);
+      container.appendChild(card);
+    });
+  }
+
+  window.generateCaptions = function() {
+    const topic = getInput('captions');
+    if (!topic) { showToast('Please enter a topic!'); return; }
+    addRecent(topic); setLoading('captions', true);
+    setTimeout(() => {
+      const all = [...captionTemplates.attitude, ...captionTemplates.funny, ...captionTemplates.emotional, ...captionTemplates.trendy];
+      const picks = shuffle(all).slice(0, 8);
+      renderCards('captions', picks.map(t => t.replace(/{topic}/gi, topic)));
+      setLoading('captions', false);
+    }, 1200);
+  };
+
+  window.generateTitles = function() {
+    const topic = getInput('titles');
+    if (!topic) { showToast('Please enter a topic!'); return; }
+    addRecent(topic); setLoading('titles', true);
+    setTimeout(() => {
+      const picks = shuffle(youtubeTemplates).slice(0, 5);
+      renderCards('titles', picks.map(t => t.replace(/{topic}/gi, topic)));
+      setLoading('titles', false);
+    }, 1200);
+  };
+
+  window.generateHashtags = function() {
+    const topic = getInput('hashtags');
+    if (!topic) { showToast('Please enter a topic!'); return; }
+    addRecent(topic); setLoading('hashtags', true);
+    setTimeout(() => {
+      const clean = topic.toLowerCase().replace(/\s+/g, '');
+      const specific = shuffle(hashtagSuffixes.map(s => '#' + clean + s)).slice(0, 6);
+      const base = shuffle([...hashtagBases]).slice(0, 14);
+      renderCards('hashtags', shuffle([...specific, ...base]).slice(0, 20));
+      setLoading('hashtags', false);
+    }, 1200);
+  };
+
+  window.generateBios = function() {
+    const category = getInput('bios') || 'cool';
+    setLoading('bios', true);
+    setTimeout(() => {
+      const pool = bioPools[category] || bioPools.cool;
+      renderCards('bios', shuffle([...pool]).slice(0, 5).map(b => b.replace(/{topic}/gi, category)));
+      setLoading('bios', false);
+    }, 1200);
+  };
+
+  window.regenerate = function(tool) {
+    if (tool === 'bios') { window.generateBios(); return; }
+    const val = getInput(tool);
+    if (!val) { showToast('Nothing to regenerate. Enter a topic first.'); return; }
+    if (tool === 'captions') window.generateCaptions();
+    else if (tool === 'titles') window.generateTitles();
+    else if (tool === 'hashtags') window.generateHashtags();
+  };
+
+  // ================= ACTIONS =================
+  window.copyText = async function(text) {
+    try { await navigator.clipboard.writeText(text); showToast('Copied to clipboard!'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('Copied!');
+    }
+  };
+
+  window.copyAll = function(tool) {
+    const texts = Array.from(document.querySelectorAll('#output-' + tool + ' .result-text')).map(p => p.textContent);
+    if (!texts.length) { showToast('Generate something first!'); return; }
+    window.copyText(texts.join('\n\n'));
+  };
+
+  window.shareWhatsApp = function(text) {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text + ' — via CreatorTools Hub'), '_blank');
+  };
+
+  window.saveFavorite = function(tool, text) {
+    const exists = favorites.some(f => f.text === text && f.tool === tool);
+    if (exists) { showToast('Already in favorites!'); return; }
+    favorites.unshift({ id: Date.now(), tool, text, created: new Date().toISOString() });
+    saveLS('ct_favorites', favorites); renderFavorites(); showToast('Saved to favorites!');
+  };
+
+  window.deleteFavorite = function(id) {
+    favorites = favorites.filter(f => f.id !== id); saveLS('ct_favorites', favorites); renderFavorites();
+  };
+
+  // ================= RENDER HELPERS =================
+  function renderRecent() {
+    const list = document.getElementById('recentList');
+    if (!recentSearches.length) { list.innerHTML = '<span class="empty-state">No recent searches yet.</span>'; return; }
+    list.innerHTML = '';
+    recentSearches.forEach(topic => {
+      const chip = document.createElement('button'); chip.className = 'chip chip-small'; chip.textContent = topic;
+      chip.onclick = () => {
+        if (currentTool === 'bios') switchTool('captions');
+        setInput(currentTool, topic);
+        if (currentTool === 'captions') window.generateCaptions();
+        else if (currentTool === 'titles') window.generateTitles();
+        else if (currentTool === 'hashtags') window.generateHashtags();
+      };
+      list.appendChild(chip);
+    });
+  }
+
+  function renderFavorites() {
+    const list = document.getElementById('favoritesList');
+    if (!favorites.length) { list.innerHTML = '<span class="empty-state">No favorites yet. Tap ❤️ on any result to save it here.</span>'; return; }
+    list.innerHTML = '';
+    favorites.forEach(fav => {
+      const card = document.createElement('div'); card.className = 'favorite-card';
+      const badge = document.createElement('span'); badge.className = 'tool-badge'; badge.textContent = fav.tool;
+      const text = document.createElement('p'); text.className = 'favorite-text'; text.textContent = fav.text;
+      const actions = document.createElement('div'); actions.className = 'result-actions';
+      const copyBtn = document.createElement('button'); copyBtn.className = 'icon-btn'; copyBtn.textContent = '📋';
+      copyBtn.onclick = () => window.copyText(fav.text);
+      const delBtn = document.createElement('button'); delBtn.className = 'icon-btn'; delBtn.textContent = '🗑️';
+      delBtn.onclick = () => window.deleteFavorite(fav.id);
+      actions.appendChild(copyBtn); actions.appendChild(delBtn);
+      card.appendChild(badge); card.appendChild(text); card.appendChild(actions);
+      list.appendChild(card);
+    });
+  }
+
+  function renderTrending() {
+    const container = document.getElementById('trendingChips');
+    trendingTopics.forEach(topic => {
+      const chip = document.createElement('button'); chip.className = 'chip'; chip.textContent = topic;
+      chip.onclick = () => {
+        if (currentTool === 'bios') switchTool('captions');
+        setInput(currentTool, topic);
+        if (currentTool === 'captions') window.generateCaptions();
+        else if (currentTool === 'titles') window.generateTitles();
+        else if (currentTool === 'hashtags') window.generateHashtags();
+      };
+      container.appendChild(chip);
+    });
+  }
+
+  // ================= UI SETUP =================
+  function setupMobileMenu() {
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('open'); toggle.textContent = nav.classList.contains('open') ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); toggle.textContent = '☰'; }));
+  }
+
+  function setupIntersectionObserver() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  function setupContactForm() {
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault(); showToast('Message sent! We will get back soon.'); e.target.reset();
+    });
+  }
+
+  function init() {
+    recentSearches = loadLS('ct_recent', []);
+    favorites = loadLS('ct_favorites', []);
+    setupTabs();
+    renderTrending();
+    renderRecent();
+    renderFavorites();
+    setupMobileMenu();
+    setupIntersectionObserver();
+    setupContactForm();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
